@@ -1,0 +1,50 @@
+version: 2
+updates:
+  # npm dependencies for the lesson-runner app and JavaScript samples (npm workspaces, lockfile at the repo root)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "javascript"
+    groups:
+      # Bundle low-risk minor/patch bumps into one PR; major bumps stay separate
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # NuGet dependencies for the C# invoicing sample
+  - package-ecosystem: "nuget"
+    directory: "/samples/csharp/Invoicing"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "csharp"
+    groups:
+      nuget-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+  # GitHub Actions used in workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    labels:
+      - "dependencies"
+      - "github-actions"
+    groups:
+      # Bundle all GitHub Actions updates into a single PR
+      github-actions:
+        patterns:
+          - "*"
